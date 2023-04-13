@@ -1,6 +1,6 @@
 # Original R4 & M3 DS Simply
 
-This page documents the extra card commands supported by the original R4, as well as the 1:1 clone, M3 DS Simply (herein OG R4). This page was written in collaboration between Gericom (Section I) and lifehackerhansol (Section II).
+This page documents the extra card commands supported by the original R4, as well as the 1:1 clone, M3 DS Simply (herein OG R4). This page was written in collaboration between @Gericom (Section I) and @lifehackerhansol (Section II).
 
 ## Section I - Commands and hardware behaviour
 
