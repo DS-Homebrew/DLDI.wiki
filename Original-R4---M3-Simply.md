@@ -5,7 +5,7 @@ The card commands will be explained in u64 hex, as follows:
 `XXXXXXXX XXXXXXXX`
 
 Each two digits, from left to right, is REG_CARD_COMMAND[0] to REG_CARD_COMMAND[7].    
-`x` will imply that this is unused. Any others are explained.
+Lowercase `x` will imply that this is unused. Any others are explained.
 
 Here, we also use `cardPolledTransfer` from libnds. See here for reference: https://github.com/devkitPro/libnds/blob/master/source/common/card.c
 
