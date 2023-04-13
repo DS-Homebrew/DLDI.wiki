@@ -82,10 +82,9 @@ Sector addresses must be `<< 9` (this seems to be a characteristic of non-SDHC d
 ```
 CARD_COMMAND = B9aaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit)
-
 REG_ROMCTRL = 0xa7586000;
-read REG_CARD_DATA_RD once
-// the output isn't important but we need to flush it before doing anything else
+loop command until REG_CARD_DATA_RD != 0
+// non-zero means read is ready to start
 // note, devkitPro's cardPolledTransfer supports NULL destination, you can use that
 
 CARD_COMMAND = BAaaaaaa aaxxxxxx
