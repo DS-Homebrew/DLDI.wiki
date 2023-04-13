@@ -76,16 +76,15 @@ Here, we also use `cardPolledTransfer` from libnds. See here for reference: http
 
 Reading from the SD only works in 0x200 byte chunks (128 u32s). There is no batch RW: you only read/write one 0x200 byte chunk at a time.
 
-Sector addresses must be `<< 9` (this seems to be a characteristic of non-SDHC drivers).
+Sector addresses must be `<< 9`.
 
 #### Reading 1 sector:
 ```
 CARD_COMMAND = B9aaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit)
 REG_ROMCTRL = 0xa7586000;
-loop command until REG_CARD_DATA_RD != 0
-// non-zero means read is ready to start
-// note, devkitPro's cardPolledTransfer supports NULL destination, you can use that
+loop command until REG_CARD_DATA_RD == 0
+// zero means read is ready to start
 
 CARD_COMMAND = BAaaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
@@ -114,8 +113,8 @@ REG_ROMCTRL = 0xe1586000;
 CARD_COMMAND = BCaaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
 REG_ROMCTRL = 0xa7586000
-loop command until REG_CARD_DATA_RD != 0
-// non-zero means card is now idle
+loop command until REG_CARD_DATA_RD == 0
+// zero means card is now idle
 ```
 To write more than 0x200 bytes, simply loop the above.
 
