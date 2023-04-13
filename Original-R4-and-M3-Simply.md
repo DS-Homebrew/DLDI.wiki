@@ -129,3 +129,12 @@ REG_ROMCTRL = 0xa7586000
 
 If REG_CARD_DATA_RD & 0x7 == 0x4, this is an OG R4. Or so we hope.
 ```
+
+
+### Bonus: Ace3DS+! (R4iLS, EX4DS)
+
+As far as Section II is concerned (Section I is not entirely accurate for the Ace3DS+), the only thing different about the Ace3DS+ are three things:
+- 0xB0 seems to do nothing
+- Sector addresses are not <<9'd
+- When using 0xBC, `REG_CARD_COMMAND[7]` is also an XOR of 0xBC and `REG_CARD_COMMAND[1]` to `REG_CARD_COMMAND[4]` that was used in the previous 0xBB command
+
