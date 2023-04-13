@@ -73,7 +73,6 @@ Lowercase `x` will imply that this is unused. Any others are explained.
 Here, we also use `cardPolledTransfer` from libnds. See here for reference: https://github.com/devkitPro/libnds/blob/master/source/common/card.c
 
 ### Read
-DLDI function: `readSectors(u32 sector, u32 numSectors, void* buffer)`
 
 Reading from the SD only works in 0x200 byte chunks (128 u32s). There is no batch RW: you only read/write one 0x200 byte chunk at a time.
 
@@ -99,7 +98,6 @@ To read more than 0x200 bytes, simply loop the above.
 NOTE: devkitPro's `cardPolledTransfer` does not support unaligned buffers. Write a version of `cardPolledTransfer` yourself that handles it.
 
 ### Write
-DLDI function: `writeSectors(u32 sector, u32 numSectors, void* buffer)`
 
 Writing has the exact same restriction as read.
 
@@ -131,5 +129,3 @@ REG_ROMCTRL = 0xa7586000
 
 If REG_CARD_DATA_RD & 0x7 == 0x4, this is an OG R4. Or so we hope.
 ```
-
-DLDI functions `clearStatus()` and `shutdown()` are unimplemented. No caching of any sort either, so it's just RW to card and be done with it.
