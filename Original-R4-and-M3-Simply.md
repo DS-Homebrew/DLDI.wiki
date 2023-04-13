@@ -114,6 +114,8 @@ REG_ROMCTRL = 0xe1586000;
 CARD_COMMAND = BCaaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
 REG_ROMCTRL = 0xa7586000
+loop command until REG_CARD_DATA_RD != 0
+// non-zero means card is now idle
 ```
 To write more than 0x200 bytes, simply loop the above.
 
