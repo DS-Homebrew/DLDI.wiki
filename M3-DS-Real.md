@@ -54,9 +54,8 @@ The following card command only supports single-sector reads of size 0x200 bytes
 CARD_COMMAND = BDaaaaaa aaxxxxxx
 aaaaaaaa = sector address (highest bit to lowest bit)
 REG_ROMCTRL = 0xa7586000
-read REG_CARD_DATA_RD once
-// the output isn't important but we need to flush it before doing anything else
-// note, devkitPro's cardPolledTransfer supports NULL destination, you can use that
+loop command until REG_CARD_DATA_RD == 0
+// zero means card is ready for transfer
 
 CARD_COMMAND = BAaaaaaa aaxxxxxx
 aaaaaaaa = sector address (highest bit to lowest bit) // unsure if required
@@ -85,5 +84,7 @@ REG_ROMCTRL = 0xe1586000;
 CARD_COMMAND = BCaaaaaa aaxxxxxx
 aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
 REG_ROMCTRL = 0xa7586000
+loop command until REG_CARD_DATA_RD == 0
+// zero means card is now idle
 ```
 To write more than 0x200 bytes, simply loop the above.
