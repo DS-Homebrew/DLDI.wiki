@@ -96,6 +96,11 @@ These commands are specifically for reading from the SD.
 - If this is a batch write, make sure the command ran before this was `51xxxxxx xx1201xx`! Otherwise the hardware will lock up!
 - After sending this command, loop 0x50 to wait until hardware is idle.
 
+`82xxxxxx xxxxxxxx`
+- This command starts the 0x200 chunk write.
+- From here a reverse cardPolledTransfer can be done; copy a u32 to REG_CARD_DATA_RD, wait for CARD_DATA_READY, loop until 0x200 complete
+- After 0x200 bytes are written, loop 0x50 to wait for card ready, then send 0x56 command (detailed usage in its own command subbullet)
+- In batch writes, if the current 0x200 byte chunk is the last chunk, pass `51xxxxxx xx1201xx`, then pass 0x56 command. Make sure to wait and/or flush as described in each of the commands
 
 As you can see, very messy :). Let me know if this needs to be cleared up, because frankly this needs to be shown with actual code...
 
