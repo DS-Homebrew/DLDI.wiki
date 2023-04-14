@@ -1,6 +1,6 @@
 # SuperCard DSONE SDHC / DSTT
 
-This page documents the extra card commands found in the DSTT, as well as the SuperCard DSONE SDHC's SD code, herein DSTT and DSONE, respectively. This page was written by [lifehackerhansol](https://github.com/lifehackerhansol), based on original research as well as BSD-3-Clause licensed code from SuperCard team and Cluny.
+This page documents a subset of extra card commands found in the DSTT, as well as the SuperCard DSONE SDHC's SD code, herein DSTT and DSONE, respectively. This page was written by [lifehackerhansol](https://github.com/lifehackerhansol), based on original research as well as BSD-3-Clause licensed code from SuperCard team and Cluny.
 
 ## Commands: what are they, what do they do (or at least some of them)
 
