@@ -21,7 +21,7 @@ Below are a list of commands in u64. From left to right is `REG_CARD_COMMAND[0]`
     - No idea what it does, sending back `0x00000000` works.
 * `B000000000000000`
     - Get card info. Normally returns `0x000001F4`.
-    * The DLDI driver checks for `(cardInfo & 7) == 4` in the `isInserted` function.
+    * The DLDI driver checks for `returnValue & 7 == 4` in the `isInserted` function.
 * `B2XXXXXXXX000000` 
     - Start save read at address `0xXXXXXXXX`.
     * Address should most likely be 512 byte aligned. Returns `0x00000001` while the card is busy performing the read and `0x00000000` once the data is available. This command is polled as long as the return value is 1.
