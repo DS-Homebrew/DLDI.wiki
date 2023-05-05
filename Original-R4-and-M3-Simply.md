@@ -44,7 +44,7 @@ Below are a list of commands in u64. From left to right is `REG_CARD_COMMAND[0]`
     - Start SD write to address `0xXXXXXXXX`.
     * Address is in bytes, but should be 512 byte aligned. The command expects 512 bytes of data that will be written to the SD card.
 * `BCXXXXXXXX000000` 
-    - Get SD write status for address `0xXXXXXXXX. previously requested by command `BC`.
+    - Get SD write status for address `0xXXXXXXXX` previously requested by command `BC`.
     * Returns `0x00000001` while the card is busy performing the write and `0x00000000` once done. This command is polled as long as the return value is 1.
     - Without sending the address, the SD card corrupts.
 * `BDXXXXXXXX000000` 
