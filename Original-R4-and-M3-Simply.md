@@ -37,15 +37,16 @@ Below are a list of commands in u64. From left to right is `REG_CARD_COMMAND[0]`
 * `B9XXXXXXXX000000` 
     - Start SD read at address `0xXXXXXXXX`.
     * Address is in bytes, but should be 512 byte aligned. Returns `0x00000001` while the card is busy performing the read and `0x00000000` once the data is available. This command is polled as long as the return value is 1.
-* `BAXXXXXXXX000000` 
-    - Get SD data at address `0xXXXXXXXX` that was previously requested by command `B9`.
-    * Not sure if the address is actually used by the card or can be any dummy value. Returns the 512 byte block of SD data.
+* `BA00000000000000` 
+    - Get SD data that was previously requested by command `B9`.
+    * Returns the 512 byte block of SD data.
 * `BBXXXXXXXX000000` 
     - Start SD write to address `0xXXXXXXXX`.
     * Address is in bytes, but should be 512 byte aligned. The command expects 512 bytes of data that will be written to the SD card.
 * `BCXXXXXXXX000000` 
-    - Get SD write status.
-    * Not sure if the address is actually used by the card or can be any dummy value. Returns `0x00000001` while the card is busy performing the write and `0x00000000` once done. This command is polled as long as the return value is 1.
+    - Get SD write status for address `0xXXXXXXXX. previously requested by command `BC`.
+    * Returns `0x00000001` while the card is busy performing the write and `0x00000000` once done. This command is polled as long as the return value is 1.
+    - Without sending the address, the SD card corrupts.
 * `BDXXXXXXXX000000` 
     - Start save write to address `0xXXXXXXXX`.
     * Address should most likely be 512 byte aligned. The command expects 512 bytes of data that will be written to the save.
@@ -86,8 +87,7 @@ REG_ROMCTRL = 0xa7586000;
 loop command until REG_CARD_DATA_RD == 0
 // zero means read is ready to start
 
-CARD_COMMAND = BAaaaaaa aaxxxxxx
-aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
+CARD_COMMAND = BAxxxxxx xxxxxxxx
 REG_ROMCTRL = 0xa1586000;
 cardPolledTransfer to your buffer of size 0x200 bytes (128 u32s).
 ```
