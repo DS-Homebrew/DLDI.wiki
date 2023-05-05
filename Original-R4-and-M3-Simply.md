@@ -1,8 +1,8 @@
 # Original R4 & M3 DS Simply
 
-This page documents the extra card commands supported by the original R4, as well as the 1:1 clone, M3 DS Simply (herein OG R4). This page was written in collaboration between [Gericom](https://github.com/Gericom) (Section I) and [lifehackerhansol](https://github.com/lifehackerhansol) (Section II).
+This page documents the extra card commands supported by the original R4, as well as the 1:1 clone, M3 DS Simply (herein OG R4). This page was written in collaboration between [Gericom](https://github.com/Gericom) and [lifehackerhansol](https://github.com/lifehackerhansol).
 
-## Section I - Commands and hardware behaviour
+## Commands and hardware behaviour
 
 Note that the OG R4 only supported non-HC SD cards. As such the commands can only address up to 4GB on a SD card. 
 
@@ -59,82 +59,3 @@ When initializing the R4 for retail ROM use it seems there are some `00000000000
 After that `B4` is used to initialize the cluster map for ROM and save file. The save file should have already been created on the SD card by the software on the DS side. The retail game is patched by the DS side software to perform ROM reads using the requesting mechanism (`B6`/`B7`) and to perform save reads and writes using the corresponding card commands (`B2`/`B3` and `BD`/`BE`) instead of SPI. 
 
 The advantage of the requesting/feedback mechanism for ROM reads is that the data can be read as soon as it is ready. SD cards can have varying read latency and without a feedback mechanism you'd always have to account for the worst case, which can be more than the maximum amount of latency that can be specified in the IO registers and would be awful for the performance.
-
-
-## Section II - Basic FAT pseudocode(?)
-Below describe basic SD card read/write routines, just enough to get a FAT file system up and running. 
-
-The card commands will be explained in u64 hex, as follows:
-
-`XXXXXXXX XXXXXXXX`
-
-Each two digits, from left to right, is `REG_CARD_COMMAND[0]` to `REG_CARD_COMMAND[7]` as defined in libnds.    
-Lowercase `x` will imply that this is unused. Any others are explained.
-
-Here, we also use `cardPolledTransfer` from libnds. See here for reference: https://github.com/devkitPro/libnds/blob/master/source/common/card.c
-
-### Read
-
-Reading from the SD only works in 0x200 byte chunks (128 u32s). There is no batch RW: you only read/write one 0x200 byte chunk at a time.
-
-Sector addresses must be `<< 9`.
-
-#### Reading 1 sector:
-```
-CARD_COMMAND = B9aaaaaa aaxxxxxx
-aaaaaaaa = u32 sector (highest bit to lowest bit)
-REG_ROMCTRL = 0xa7586000;
-loop command until REG_CARD_DATA_RD == 0
-// zero means read is ready to start
-
-CARD_COMMAND = BAxxxxxx xxxxxxxx
-REG_ROMCTRL = 0xa1586000;
-cardPolledTransfer to your buffer of size 0x200 bytes (128 u32s).
-```
-To read more than 0x200 bytes, simply loop the above.
-
-NOTE: devkitPro's `cardPolledTransfer` does not support unaligned buffers. Write a version of `cardPolledTransfer` yourself that handles it.
-
-### Write
-
-Writing has the exact same restriction as read.
-
-#### Writing 1 sector:
-```
-CARD_COMMAND = BBaaaaaa aaxxxxxx
-aaaaaaaa = u32 sector (highest bit to lowest bit)
-
-REG_ROMCTRL = 0xe1586000;
-// from here, we need a reverse of cardPolledTransfer that will write u32 chunks to REG_CARD_DATA_RD
-// make sure it handles unaligned buffers!
-// loop until 0x200 bytes (128 u32s) are written
-
-// instruct cart that data end
-CARD_COMMAND = BCaaaaaa aaxxxxxx
-aaaaaaaa = u32 sector (highest bit to lowest bit) // it is unknown whether this is needed
-REG_ROMCTRL = 0xa7586000
-loop command until REG_CARD_DATA_RD == 0
-// zero means card is now idle
-```
-To write more than 0x200 bytes, simply loop the above.
-
-### Others
-
-There is no particular init code. It is all handled by the R4 firmware. In DLDI, initialization can happen in `startup()` and `isInserted()`. You can opt out of implementing this and simply return true on both startup() and isInserted(); this does not affect operations.
-
-There is a way to validate whether it is an actual OG R4 (or at least, that is the intention):
-```
-CARD_COMMAND: B0xxxxxx xxxxxxxx
-REG_ROMCTRL = 0xa7586000
-
-If REG_CARD_DATA_RD & 0x7 == 0x4, this is an OG R4. Or so we hope.
-```
-
-
-### Bonus: Ace3DS+! (R4iLS, EX4DS)
-
-As far as Section II is concerned (Section I is not entirely accurate for the Ace3DS+), the only thing different about the Ace3DS+ are three things:
-- 0xB0 seems to do nothing
-- Sector addresses are not <<9'd
-- When using 0xBC, `REG_CARD_COMMAND[7]` is also an XOR of 0xBC and `REG_CARD_COMMAND[1]` to `REG_CARD_COMMAND[4]` that was used in the previous 0xBB command
-
