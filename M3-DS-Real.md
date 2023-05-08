@@ -42,11 +42,11 @@ Below are another set of commands, this time for multi-sector reading:
 - aaaaaaaa: sector address (Don't need to x512)
 - preparation to read multiple sectors from SD/TF. wait until reading zero.
 
-`B2aaaaaaa aaxxxxxx`
+`B2aaaaaa aaxxxxxx`
 - aaaaaaaa: sector address requested in B1 (Don't need to x512)
 - preparation to read next sector from SD/TF. wait until reading zero.
 
-`B3aaaaaaa aaxxxxxx`
+`B3aaaaaa aaxxxxxx`
 - aaaaaaaa: sector address (Don't need to x512) // might not be needed
 - end multi-sector read or write from SD/TF.
 
