@@ -50,7 +50,7 @@ These are usually chained with other commands: you will see the usage down the l
 These commands are specifically for reading from the SD.
 
 `51xxxxxx xxxx07xx`
-- This command signals that it is not done batch reading yet. Hardware will wait for the next 0x80/0x81 command.
+- This command signals that it is not done sequential reading yet. Hardware will wait for the next 0x80/0x81 command.
 
 `53aaaaaa aaxxxxxx`
 - `aaaaaaaa` = u32 sector address (highest bit to lowest bit)
@@ -114,3 +114,9 @@ A bug is present in these drivers: the driver will attempt to save the SD/SDHC c
 To make the `scdssdhc*` drivers work on DSTT INCLUDING the SD/SDHC checks, remove the SDHC command (0x70), and instead read the value that the DSTT firmware writes to 0x027FFC24. 1 = SDHC, 0 = SD. Unfortunately, this is volatile, and may be rewritten by some other homebrew app that doesn't know better... A hack is to disable `FIX_BSS` and save the int there, but even this is unreliable. Until there is a fix, just make separate SD driver and SDHC driver, and leave it to the user to figure out which one to use.
 
 The ideal DLDI will check whether there is only one sector to RW and launch the single-page access function, and if more than one sector run a batch RW.
+
+### Model quirks
+- Timebomb clones
+  - For whatever reason, timebombed carts (r4i-sdhc.com, etc) cannot do both sequential read and single read. You can't do `if num_sectors > 1, then do sequential. else, do single`
+  - Attempts to mix them have shown the cart to infinitely loop on command 0x80.
+  - To make a DSTT-universal driver, it is recommended to only use sequential reads for all reads.
