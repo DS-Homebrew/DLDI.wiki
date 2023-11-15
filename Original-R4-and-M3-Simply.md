@@ -53,6 +53,10 @@ Below are a list of commands in u64. From left to right is `REG_CARD_COMMAND[0]`
 * `BEXXXXXXXX000000` 
     - Get save write status.
     * Not sure if the address is actually used by the card or can be any dummy value. Returns `0x00000001` while the card is busy performing the write and `0x00000000` once done. This command is polled as long as the return value is 1.
+* `BF00000000000000`
+    - Read R4-obfuscated data. Same as ROM read data, and thus needs 0xB4 and 0xB6 respectively.
+    - A writeup of the obfuscation mechanism was done by [asiekierka](https://wiki.asie.pl/doku.php?id=notes:flashcart:r4ds)
+    - This is used by the stage 1 loader to decrypt _DS_MENU.DAT.
 
 When initializing the R4 for retail ROM use it seems there are some `0000000000000000` dummy commands send. Not sure if that is actually needed to make it work. 
 
