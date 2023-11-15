@@ -13,7 +13,7 @@ Nearly all *useful* commands are similiar to the original R4.
 - `B000000000000000`
     - Quoting [ntrteam](https://github.com/ntrteam/flashcart_core/blob/03d464c8405cabe2f08395645b4b7c98dadc045d/devices/ace3dsplus.cpp#L13-L14):
         - Gets the cart version (in the high halfword) and status (in the low byte).
-    - EX4DS flashcart's DLDI driver seems to check for `returnValue & 7 == 4` in the `isInserted` function. Ace3DS+ and R4iLS don't check the version at all.
+    - EX4DS flashcart's DLDI driver seems to check for `returnValue & 7 == 4` in the `isInserted` function. Ace3DS+ and R4iLS doesn't check it at all.
 - `B4XXXXXXXX000000`
     - Sets the address (`0xXXXXXXXX`) of the FAT entry for ROM (lsb of address is 0).
     - This is a 2-byte aligned SD address. Returns `0x00000001` while the card is busy initializing the cluster map and `0x00000000` once ready. This command is polled as long as the return value is 1.
