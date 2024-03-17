@@ -95,6 +95,6 @@ Both of these source codes are the initial references of the Acekard RPG and the
 
 Since then, a permissively-licensed DLDI driver has been released; you may find it [here](https://github.com/DS-Homebrew/DLDI/tree/master/source/rpg_sd).
 
-### Model quirks
+## Model quirks
 - r4dspro.com(?) carts, presumably more carts(?)
     - There are a few Acekard 2 derivatives out there that cannot use CMD25; doing so causes lockups. A separate driver should be created to use only CMD24 writes for this cart.
