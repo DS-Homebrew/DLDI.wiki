@@ -91,7 +91,7 @@ The Acekard RPG's userspace stack was released under the MIT license; an archive
 
 Yellow Wood Goblin, a past scene developer, had open sourced their modification of the above source code (Wood RPG) under the GPL-3.0-or-later license for a short amount of time; an archive of the last open-source release can be found [here](https://github.com/flashcarts/woodrpg).
 
-Both of these source codes are the initial references of the Acekard RPG and the R4iDSN's SD card driver; the Acekard 2 was separately reverse-engineered based on previous open-source code by the DS-Homebrew team.
+Both of these source codes are the initial references of the Acekard RPG and the R4iDSN's SD card driver; the Acekard 2 was separately reverse-engineered  by the DS-Homebrew team by cross-referencing above source codes and observing the Acekard 2's behaviour.
 
 Since then, a permissively-licensed DLDI driver has been released; you may find it [here](https://github.com/DS-Homebrew/DLDI/tree/master/source/rpg_sd).
 
