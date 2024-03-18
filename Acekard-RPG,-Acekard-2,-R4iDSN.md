@@ -43,7 +43,7 @@ The command to read a block, either for single or multi block, is the following:
 
 `B7 00 00 00 00 13 00 00`
 
-This is the standard cartridge block read command; it is unknown what the 0x13 is for at this time. But Acekard does use this static value for all block reads. The response is transferred, one u32 at a time, via the REG_CARD_DATA_RD register.
+This is the standard cartridge block read command; it appears the 0x13 specifies to read from SD (when reading the actual onboard flash, this value is 0x10; out of scope of this document for now). The response is transferred, one u32 at a time, via the REG_CARD_DATA_RD register.
 
 Prior to performing this command, one should check if the cartridge is ready (see "Verifying command status").
 
