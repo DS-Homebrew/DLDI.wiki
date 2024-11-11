@@ -88,7 +88,7 @@ A bug is present in these drivers: the driver will attempt to save the SD/SDHC c
 
 A Zlib-licensed implementation, without the above bug, exists in `blocksds` directory of this repository, with the platform name `scdssdhc` and `ttio`. The difference between these two is that `scdssdhc` will read the SDHC variable written to the PSRAM by the DSONE bootloader, while `ttio` will perform a full SDIO init, as well as implement the necessary workarounds for model quirks (see below.)
 
-### Model quirks
+## Model quirks
 - Timebomb clones
     - For whatever reason, timebombed carts (r4i-sdhc.com, etc) cannot do both sequential read and single read. You can't do `if num_sectors > 1, then do sequential. else, do single`
     - Attempts to mix them have shown the cart to infinitely loop on command 0x80.
