@@ -41,6 +41,7 @@ Some more commands are necessary for writing data to the SD card; consider Write
 
 `52xxxxxx xxxxxxxx`
 - Reads SDIO response data from previously sent command.
+- This response is delivered in big-endian.
 
 ### Read-specific commands
 These commands are specifically for reading from the SD.
@@ -85,12 +86,15 @@ Free and open-source implemenations of the DSONE SD driver can be found on Chish
 
 A bug is present in these drivers: the driver will attempt to save the SD/SDHC check to some place in RAM (rewritable!). Do not do this, just add a global boolean within the driver instead.
 
-To make the `scdssdhc*` drivers work on DSTT INCLUDING the SD/SDHC checks, remove the SDHC command (0x70), and instead read the value that the DSTT firmware writes to 0x027FFC24. 1 = SDHC, 0 = SD. Unfortunately, this is volatile, and may be rewritten by some other homebrew app that doesn't know better...
-
-While one can do a full SDIO reinitialization sequence instead for this use case, attempts to do so have not been successful.
+A Zlib-licensed implementation, without the above bug, exists in `blocksds` directory of this repository, with the platform name `scdssdhc` and `ttio`. The difference between these two is that `scdssdhc` will read the SDHC variable written to the PSRAM by the DSONE bootloader, while `ttio` will perform a full SDIO init, as well as implement the necessary workarounds for model quirks (see below.)
 
 ### Model quirks
 - Timebomb clones
-  - For whatever reason, timebombed carts (r4i-sdhc.com, etc) cannot do both sequential read and single read. You can't do `if num_sectors > 1, then do sequential. else, do single`
-  - Attempts to mix them have shown the cart to infinitely loop on command 0x80.
-  - To make a DSTT-universal driver, it is recommended to only use sequential reads for all reads.
+    - For whatever reason, timebombed carts (r4i-sdhc.com, etc) cannot do both sequential read and single read. You can't do `if num_sectors > 1, then do sequential. else, do single`
+    - Attempts to mix them have shown the cart to infinitely loop on command 0x80.
+    - To make a DSTT-universal driver, it is recommended to only use sequential reads for all reads.
+- Some initial R4iTT carts, r4i-gold.com Gold RTS, PK3DS(?)
+    - In all other cases, for 0x50/0x52/0x80/0x81/0x82 commands can be sent as is.
+    - However! The old SuperCard and DSTT implementation was to only rewrite the first byte of the card command register. Thus, if a user sent `51 ca fe ba be 00 00 00`, 0x50 and 0x52 commands would retain `XX ca fe ba be 00 00 00`.
+    - These carts (unconfirmed list) unfortunately rely on the behaviour of the old drivers; this means `50 00 00 00 00 00 00 00` is an invalid command.
+    - To make a DSTT-universal driver, do not clear the rest of the registers, unless you are sending a brand-new command via 0x51/0x53/0x54.
