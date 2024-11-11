@@ -93,7 +93,7 @@ Yellow Wood Goblin, a past scene developer, had open sourced their modification 
 
 Both of these source codes are the initial references of the Acekard RPG and the R4iDSN's SD card driver; the Acekard 2 was separately reverse-engineered  by the DS-Homebrew team by cross-referencing above source codes and observing the Acekard 2's behaviour.
 
-Since then, a permissively-licensed DLDI driver has been released; you may find it [here](https://github.com/DS-Homebrew/DLDI/tree/master/source/rpg_sd).
+Since then, a permissively-licensed DLDI driver has been released; you may find it [here](https://github.com/DS-Homebrew/DLDI/tree/master/blocksds).
 
 ## Model quirks
 - r4dspro.com(?) carts, presumably more carts(?)
